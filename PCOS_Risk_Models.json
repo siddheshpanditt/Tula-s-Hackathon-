@@ -1,0 +1,104 @@
+{
+  "risk_tiers": [
+    {
+      "level": "Negligible",
+      "max_probability": 10.0,
+      "color_code": "green-500",
+      "base_insights": [
+        "Your profile shows minimal risk factors. Maintain your current healthy lifestyle.",
+        "Annual health checks and tracking your menstrual cycle are sufficient.",
+        "Focus on strength training and balanced nutrition for long-term health."
+      ]
+    },
+    {
+      "level": "Very Low",
+      "max_probability": 25.0,
+      "color_code": "green-400",
+      "base_insights": [
+        "Risk factors are low. Continue a healthy diet rich in whole foods.",
+        "Ensure adequate sleep and hydration to support hormonal balance.",
+        "Light to moderate exercise 3-4 times a week is recommended."
+      ]
+    },
+    {
+      "level": "Low",
+      "max_probability": 40.0,
+      "color_code": "yellow-300",
+      "base_insights": [
+        "Monitor for any new symptoms, especially cycle changes or hair growth.",
+        "Begin tracking blood sugar and stress levels.",
+        "Consider incorporating restorative yoga for stress reduction."
+      ]
+    },
+    {
+      "level": "Mild",
+      "max_probability": 55.0,
+      "color_code": "yellow-500",
+      "base_insights": [
+        "Specific dietary changes, focusing on low glycemic index (GI) foods, are advised.",
+        "Increase physical activity, aiming for 150 minutes of moderate exercise weekly.",
+        "Consult your GP to discuss baseline hormonal blood tests (e.g., Testosterone, FSH, LH)."
+      ]
+    },
+    {
+      "level": "Moderate",
+      "max_probability": 65.0,
+      "color_code": "orange-400",
+      "base_insights": [
+        "Risk factors are significant. A targeted low-carb/low-GI diet plan is highly recommended.",
+        "Introduce mindful practices (meditation, deep breathing) to manage cortisol levels.",
+        "Follow up with a specialist (endocrinologist/gynecologist) for a formal assessment."
+      ]
+    },
+    {
+      "level": "Elevated",
+      "max_probability": 75.0,
+      "color_code": "orange-600",
+      "base_insights": [
+        "Urgent: Schedule a consultation with a reproductive endocrinologist.",
+        "Strict adherence to a weight management program is critical, especially if BMI is high.",
+        "Discuss potential supplements (like Inositol) with a qualified nutritionist."
+      ]
+    },
+    {
+      "level": "High",
+      "max_probability": 85.0,
+      "color_code": "red-500",
+      "base_insights": [
+        "This level suggests a high likelihood of PCOS. **Medical intervention is necessary.**",
+        "Focus on intensive insulin sensitivity management through diet and moderate exercise.",
+        "Request detailed bloodwork, including fasting insulin and glucose."
+      ]
+    },
+    {
+      "level": "Very High",
+      "max_probability": 92.0,
+      "color_code": "red-700",
+      "base_insights": [
+        "Immediate medical review is required. Do not delay specialist consultation.",
+        "The current data strongly indicates established PCOS, likely with metabolic complications.",
+        "Explore prescription options with your doctor for managing specific symptoms (e.g., hirsutism or cycle regulation)."
+      ]
+    },
+    {
+      "level": "Extreme",
+      "max_probability": 96.0,
+      "color_code": "purple-800",
+      "base_insights": [
+        "Critical alert: Severe hormonal and metabolic imbalances are highly probable.",
+        "A multi-disciplinary team (Endocrinologist, Dietitian, Gynecologist) is essential for management.",
+        "Strict lifestyle changes and a tailored medical treatment plan must begin immediately."
+      ]
+    },
+    {
+      "level": "Critical",
+      "max_probability": 100.0,
+      "color_code": "black",
+      "base_insights": [
+        "Emergency consultation recommended. This result is nearly definitive for advanced disease.",
+        "Reviewing cardiac and diabetic risk markers should be prioritized.",
+        "Strict adherence to all medical and lifestyle advice is paramount for preventing long-term complications."
+      ]
+    }
+  ]
+}

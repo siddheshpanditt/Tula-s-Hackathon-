@@ -1,0 +1,87 @@
+# HOW TO RUN OVAVISTA PROJECT
+
+## QUICK START (Easiest Method)
+1. Open terminal/command prompt
+2. Navigate to project folder: cd Tula-s-Hackathon--main
+3. Run: ./run.sh
+4. Open browser: http://localhost:8000
+
+## MANUAL SETUP (If quick start fails)
+
+### Step 1: Install Python Dependencies
+pip install -r requirements.txt
+
+### Step 2: Setup Environment
+cp .env.example .env
+(Edit .env file with your settings if needed)
+
+### Step 3: Choose Database Option
+
+OPTION A - SQLite (Easiest, no setup needed):
+export DATABASE_URL="sqlite:///./ovavista.db"
+
+OPTION B - MySQL (Advanced):
+- Install MySQL
+- Create database: CREATE DATABASE pcosdb;
+- Update .env with your MySQL password
+
+### Step 4: Run Application
+uvicorn app:app --reload --host 0.0.0.0 --port 8000
+
+### Step 5: Access Application
+- Main App: http://localhost:8000
+- API Docs: http://localhost:8000/docs
+- Health Check: http://localhost:8000/health
+
+## DOCKER SETUP (Alternative)
+docker-compose up -d
+
+## TROUBLESHOOTING
+
+Problem: "command not found: python"
+Solution: Use python3 instead of python
+
+Problem: Database connection error
+Solution: Use SQLite option (see Step 3, Option A)
+
+Problem: Port 8000 already in use
+Solution: Change port: uvicorn app:app --port 8001
+
+Problem: Permission denied on ./run.sh
+Solution: chmod +x run.sh
+
+## TESTING THE APP
+1. Go to http://localhost:8000
+2. Click "Sign Up" to create account
+3. Fill health assessment form
+4. View your PCOS risk results
+5. Try AI chat feature
+
+## FEATURES TO TEST
+- User registration/login
+- Health assessment (3-step form)
+- PCOS risk calculation
+- AI health consultant chat
+- PDF report download
+- Lab data upload (optional)
+
+## REQUIREMENTS
+- Python 3.8+
+- Internet connection (for AI features)
+- Modern web browser
+
+## SUPPORT
+If you encounter issues:
+1. Check the terminal for error messages
+2. Try the SQLite database option
+3. Ensure all dependencies are installed
+4. Check if port 8000 is available
+
+## PROJECT STRUCTURE
+- app.py = Main backend application
+- src/ = Frontend HTML files
+- requirements.txt = Python dependencies
+- .env.example = Configuration template
+- run.sh = Startup script
+
+That's it! Your OvaVista PCOS Health Platform should be running successfully.

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup - OvaVista</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap');
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .card-shadow { 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(16px);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .input-glow:focus {
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center relative overflow-hidden">
+    <!-- Animated Background Elements -->
+    <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 floating-animation"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 floating-animation" style="animation-delay: 2s;"></div>
+        <div class="absolute top-40 left-40 w-80 h-80 bg-blue-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 floating-animation" style="animation-delay: 4s;"></div>
+    </div>
+    <div class="w-full max-w-md p-8 m-4 glass-effect rounded-3xl card-shadow relative z-10 transform hover:scale-105 transition-all duration-300">
+        <div class="text-center mb-8">
+            <div class="mb-4">
+                <i class="fas fa-user-plus text-5xl gradient-text mb-2"></i>
+            </div>
+            <h1 class="text-3xl font-bold gradient-text font-['Poppins']">Join OvaVista</h1>
+            <p class="text-gray-600 mt-2">Start your personalized health journey today</p>
+        </div>
+
+        <form id="signupForm" class="space-y-6">
+            <div class="relative">
+                <label for="firstName" class="block text-sm font-semibold text-gray-700 mb-2">
+                    <i class="fas fa-user mr-2 text-purple-500"></i>First Name
+                </label>
+                <input type="text" id="firstName" name="firstName" required 
+                       class="mt-1 block w-full px-6 py-4 border-2 border-gray-200 rounded-2xl shadow-sm focus:ring-4 focus:ring-purple-200 focus:border-purple-400 transition-all duration-300 input-glow bg-white/80" 
+                       placeholder="Enter your first name">
+            </div>
+            
+            <div class="relative">
+                <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">
+                    <i class="fas fa-envelope mr-2 text-purple-500"></i>Email Address
+                </label>
+                <input type="email" id="email" name="email" required 
+                       class="mt-1 block w-full px-6 py-4 border-2 border-gray-200 rounded-2xl shadow-sm focus:ring-4 focus:ring-purple-200 focus:border-purple-400 transition-all duration-300 input-glow bg-white/80" 
+                       placeholder="Enter your email">
+            </div>
+            
+            <div class="relative">
+                <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">
+                    <i class="fas fa-lock mr-2 text-purple-500"></i>Password
+                </label>
+                <input type="password" id="password" name="password" required 
+                       class="mt-1 block w-full px-6 py-4 border-2 border-gray-200 rounded-2xl shadow-sm focus:ring-4 focus:ring-purple-200 focus:border-purple-400 transition-all duration-300 input-glow bg-white/80" 
+                       placeholder="Create a secure password">
+            </div>
+
+            <div id="messageBox" class="text-center p-3 rounded-lg hidden"></div>
+
+            <div>
+                <button type="submit" id="signupButton"
+                        class="w-full flex justify-center items-center py-4 px-6 border border-transparent rounded-2xl shadow-lg text-lg font-semibold text-white bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 focus:outline-none focus:ring-4 focus:ring-purple-300 transition-all duration-300 transform hover:scale-105 hover:shadow-xl">
+                    <i class="fas fa-rocket mr-2"></i>
+                    Create Account
+                </button>
+            </div>
+        </form>
+
+        <div class="mt-8 text-center">
+            <p class="text-sm text-gray-600 mb-4">
+                Already have an account?
+            </p>
+            <a href="/" class="inline-flex items-center px-6 py-2 text-sm font-semibold text-purple-600 bg-purple-50 rounded-full hover:bg-purple-100 transition-all duration-300 transform hover:scale-105">
+                <i class="fas fa-sign-in-alt mr-2"></i>
+                Sign In
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            const firstName = document.getElementById('firstName').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const messageBox = document.getElementById('messageBox');
+            const signupButton = document.getElementById('signupButton');
+
+            messageBox.classList.add('hidden');
+            signupButton.disabled = true;
+            signupButton.textContent = 'Creating Account...';
+
+            try {
+                const response = await fetch('/api/signup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ first_name: firstName, email, password }),
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem('authToken', data.token);
+                    localStorage.setItem('userId', data.user_id);
+                    localStorage.setItem('firstName', data.first_name || '');
+                    messageBox.className = 'text-center p-3 rounded-lg bg-green-100 text-green-700';
+                    messageBox.textContent = 'Signup successful! Redirecting to dashboard...';
+                    messageBox.classList.remove('hidden');
+                    setTimeout(() => {
+                        window.location.href = '/index.html';
+                    }, 1000);
+                } else {
+                    const errorMessage = data.detail || data.error || 'Signup failed due to an unknown error.';
+                    messageBox.className = 'text-center p-3 rounded-lg bg-red-100 text-red-700';
+                    messageBox.textContent = errorMessage;
+                    messageBox.classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error('Network or unexpected error:', error);
+                messageBox.className = 'text-center p-3 rounded-lg bg-red-100 text-red-700';
+                messageBox.textContent = 'An unexpected error occurred. Please try again.';
+                messageBox.classList.remove('hidden');
+            } finally {
+                signupButton.disabled = false;
+                signupButton.textContent = 'Sign Up';
+            }
+        });
+    </script>
+</body>
+</html>
